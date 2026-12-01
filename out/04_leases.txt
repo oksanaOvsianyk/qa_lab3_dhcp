@@ -1,0 +1,19 @@
+oksana@DESKTOP-523JC61 [2026-12-01 15:24:47]$ cat /var/lib/dhcp/dhcpd.leases
+# The format of this file is documented in the dhcpd.leases(5) manual page.
+# This lease file was written by isc-dhcp-4.4.3-P1
+
+# authoring-byte-order entry is generated, DO NOT DELETE
+authoring-byte-order little-endian;
+
+server-duid "\000\001\000\0012\241\243<\002\000\000\000\001\001";
+
+lease 10.0.0.10 {
+  starts 2 2026/12/01 15:24:46;
+  ends 2 2026/12/01 15:34:46;
+  cltt 2 2026/12/01 15:24:46;
+  binding state active;
+  next binding state free;
+  rewind binding state free;
+  hardware ethernet 02:00:00:00:02:01;
+  client-hostname "DESKTOP-523JC61";
+}

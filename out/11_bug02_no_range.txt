@@ -1,0 +1,22 @@
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:29]$ diff conf/dhcpd.conf conf/dhcpd.conf.defect2
+10d9
+< range 10.0.0.10 10.0.0.20;
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:29]$ timeout 15 ip netns exec pc2 dhclient -4 -1 -v -pf /run/dhclient-pc2.pid -lf /tmp/dhcl2.leases eth0
+Internet Systems Consortium DHCP Client 4.4.3-P1
+Copyright 2004-2022 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+
+Listening on LPF/eth0/02:00:00:00:02:01
+Sending on   LPF/eth0/02:00:00:00:02:01
+Sending on   Socket/fallback
+xid: warning: no netdev with useable HWADDR found for seed's uniqueness enforcement
+xid: rand init seed (0x6b71e7e8) built using gethostid
+DHCPDISCOVER on eth0 to 255.255.255.255 port 67 interval 3 (xid=0x99ff197f)
+DHCPDISCOVER on eth0 to 255.255.255.255 port 67 interval 7 (xid=0x99ff197f)
+DHCPDISCOVER on eth0 to 255.255.255.255 port 67 interval 9 (xid=0x99ff197f)
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:44]$ ip netns exec pc2 ip -4 addr show eth0
+--- лог dhcpd (PC1) ---
+DHCPDISCOVER from 02:00:00:00:02:01 via eth0: network 10.0.0.0/8: no free leases
+DHCPDISCOVER from 02:00:00:00:02:01 via eth0: network 10.0.0.0/8: no free leases
+DHCPDISCOVER from 02:00:00:00:02:01 via eth0: network 10.0.0.0/8: no free leases

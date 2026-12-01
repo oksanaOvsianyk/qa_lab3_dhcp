@@ -1,0 +1,33 @@
+oksana@DESKTOP-523JC61 [2026-12-01 15:24:48]$ ip netns exec pc2 ping -c 3 10.0.0.1
+PING 10.0.0.1 (10.0.0.1) 56(84) bytes of data.
+64 bytes from 10.0.0.1: icmp_seq=1 ttl=64 time=0.117 ms
+64 bytes from 10.0.0.1: icmp_seq=2 ttl=64 time=0.182 ms
+64 bytes from 10.0.0.1: icmp_seq=3 ttl=64 time=0.166 ms
+
+--- 10.0.0.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2039ms
+rtt min/avg/max/mdev = 0.117/0.155/0.182/0.027 ms
+oksana@DESKTOP-523JC61 [2026-12-01 15:24:51]$ ip netns exec pc2 ping -c 3 192.168.50.10
+PING 192.168.50.10 (192.168.50.10) 56(84) bytes of data.
+64 bytes from 192.168.50.10: icmp_seq=1 ttl=63 time=3.07 ms
+64 bytes from 192.168.50.10: icmp_seq=2 ttl=63 time=0.131 ms
+64 bytes from 192.168.50.10: icmp_seq=3 ttl=63 time=0.185 ms
+
+--- 192.168.50.10 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2025ms
+rtt min/avg/max/mdev = 0.131/1.129/3.072/1.373 ms
+oksana@DESKTOP-523JC61 [2026-12-01 15:24:53]$ ip netns exec pc2 traceroute -n 192.168.50.10
+traceroute to 192.168.50.10 (192.168.50.10), 30 hops max, 60 byte packets
+ 1  10.0.0.1  5.254 ms  0.045 ms  0.021 ms
+ 2  192.168.50.10  0.063 ms  0.044 ms  0.038 ms
+oksana@DESKTOP-523JC61 [2026-12-01 15:24:53]$ ip netns exec pc1 ip route
+10.0.0.0/8 dev eth0 proto kernel scope link src 10.0.0.1 
+192.168.50.0/24 dev eth1 proto kernel scope link src 192.168.50.1 
+oksana@DESKTOP-523JC61 [2026-12-01 15:24:53]$ ip netns exec pc1 sysctl net.ipv4.ip_forward
+net.ipv4.ip_forward = 1
+oksana@DESKTOP-523JC61 [2026-12-01 15:24:53]$ ip netns exec pc2 ip route get 192.168.50.10
+192.168.50.10 via 10.0.0.1 dev eth0 src 10.0.0.10 uid 0 
+    cache 
+oksana@DESKTOP-523JC61 [2026-12-01 15:24:53]$ ip netns exec srv ip route
+default via 192.168.50.1 dev eth0 
+192.168.50.0/24 dev eth0 proto kernel scope link src 192.168.50.10 

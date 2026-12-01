@@ -1,0 +1,38 @@
+oksana@DESKTOP-523JC61 [2026-12-01 15:24:45]$ dhcl -v
+Internet Systems Consortium DHCP Client 4.4.3-P1
+Copyright 2004-2022 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+
+Listening on LPF/eth0/02:00:00:00:02:01
+Sending on   LPF/eth0/02:00:00:00:02:01
+Sending on   Socket/fallback
+xid: warning: no netdev with useable HWADDR found for seed's uniqueness enforcement
+xid: rand init seed (0x6b71e7bc) built using gethostid
+DHCPDISCOVER on eth0 to 255.255.255.255 port 67 interval 3 (xid=0xaabc621d)
+DHCPOFFER of 10.0.0.10 from 10.0.0.1
+DHCPREQUEST for 10.0.0.10 on eth0 to 255.255.255.255 port 67 (xid=0x1d62bcaa)
+DHCPACK of 10.0.0.10 from 10.0.0.1 (xid=0xaabc621d)
+Setting LLMNR support level "yes" for "3", but the global support level is "no".
+Failed to set LLMNR configuration: Link 3 not known
+Failed to set MulticastDNS configuration: Link 3 not known
+Failed to set domain configuration: Link 3 not known
+Failed to set DNS configuration: Link 3 not known
+bound to 10.0.0.10 -- renewal in 228 seconds.
+oksana@DESKTOP-523JC61 [2026-12-01 15:24:46]$ ip netns exec pc2 ifconfig eth0
+eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 10.0.0.10  netmask 255.0.0.0  broadcast 10.255.255.255
+        ether 02:00:00:00:02:01  txqueuelen 1000  (Ethernet)
+        RX packets 16  bytes 1736 (1.7 KB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 14  bytes 1716 (1.7 KB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+oksana@DESKTOP-523JC61 [2026-12-01 15:24:46]$ ip netns exec pc2 ip route
+default via 10.0.0.1 dev eth0 
+10.0.0.0/8 dev eth0 proto kernel scope link src 10.0.0.10 
+oksana@DESKTOP-523JC61 [2026-12-01 15:24:46]$ ip netns exec pc2 route -n
+Kernel IP routing table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+0.0.0.0         10.0.0.1        0.0.0.0         UG    0      0        0 eth0
+10.0.0.0        0.0.0.0         255.0.0.0       U     0      0        0 eth0

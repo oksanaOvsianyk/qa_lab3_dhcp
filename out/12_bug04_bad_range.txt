@@ -1,0 +1,51 @@
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:45]$ diff conf/dhcpd.conf conf/dhcpd.conf.defect4
+10c10
+< range 10.0.0.10 10.0.0.20;
+---
+> range 192.168.1.50 192.168.1.100;
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:45]$ dhcpd -t -cf conf/dhcpd.conf.defect4; echo exit code: $?
+Internet Systems Consortium DHCP Server 4.4.3-P1
+Copyright 2004-2022 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+bad range, address 192.168.1.50 not in subnet 10.0.0.0 netmask 255.0.0.0
+
+If you think you have received this message due to a bug rather
+than a configuration issue please read the section on submitting
+bugs on either our web page at www.isc.org or in the README file
+before submitting a bug.  These pages explain the proper
+process and the information we find helpful for debugging.
+
+exiting.
+exit code: 1
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:45]$ ip netns exec pc1 dhcpd -4 -cf conf/dhcpd.conf.defect4 -lf /var/lib/dhcp/dhcpd.leases -pf /run/dhcpd-pc1.pid eth0
+Internet Systems Consortium DHCP Server 4.4.3-P1
+Copyright 2004-2022 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+bad range, address 192.168.1.50 not in subnet 10.0.0.0 netmask 255.0.0.0
+
+If you think you have received this message due to a bug rather
+than a configuration issue please read the section on submitting
+bugs on either our web page at www.isc.org or in the README file
+before submitting a bug.  These pages explain the proper
+process and the information we find helpful for debugging.
+
+exiting.
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:45]$ pgrep -a dhcpd || echo '(процес dhcpd не запущений)'
+(процес dhcpd не запущений)
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:45]$ timeout 15 ip netns exec pc2 dhclient -4 -1 -v -pf /run/dhclient-pc2.pid -lf /tmp/dhcl4.leases eth0
+Internet Systems Consortium DHCP Client 4.4.3-P1
+Copyright 2004-2022 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+
+Listening on LPF/eth0/02:00:00:00:02:01
+Sending on   LPF/eth0/02:00:00:00:02:01
+Sending on   Socket/fallback
+xid: warning: no netdev with useable HWADDR found for seed's uniqueness enforcement
+xid: rand init seed (0x6b71e7f8) built using gethostid
+DHCPDISCOVER on eth0 to 255.255.255.255 port 67 interval 3 (xid=0x592b825d)
+DHCPDISCOVER on eth0 to 255.255.255.255 port 67 interval 5 (xid=0x592b825d)
+DHCPDISCOVER on eth0 to 255.255.255.255 port 67 interval 8 (xid=0x592b825d)
+oksana@DESKTOP-523JC61 [2026-12-01 15:26:00]$ ip netns exec pc2 ip -4 addr show eth0 || true

@@ -1,0 +1,16 @@
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:00]$ ip netns exec pc2 ip neigh show 10.0.0.1
+10.0.0.1 dev eth0 lladdr 02:00:00:00:01:01 REACHABLE 
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:00]$ ip netns exec pc1 ip link set eth0 address 02:00:00:00:01:99
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:00]$ ip netns exec pc2 ip neigh show 10.0.0.1
+10.0.0.1 dev eth0 lladdr 02:00:00:00:01:01 REACHABLE 
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:02]$ ip netns exec pc1 python3 scripts/send_arp_reply.py 02:00:00:00:01:99 10.0.0.10 02:00:00:00:02:01
+sent ARP reply: 10.0.0.1 is at 02:00:00:00:01:99 -> 10.0.0.10
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:04]$ ip netns exec pc2 ip neigh show 10.0.0.1
+10.0.0.1 dev eth0 lladdr 02:00:00:00:01:99 REACHABLE 
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:04]$ ip netns exec pc2 ping -c 1 10.0.0.1
+PING 10.0.0.1 (10.0.0.1) 56(84) bytes of data.
+64 bytes from 10.0.0.1: icmp_seq=1 ttl=64 time=0.140 ms
+
+--- 10.0.0.1 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.140/0.140/0.140/0.000 ms

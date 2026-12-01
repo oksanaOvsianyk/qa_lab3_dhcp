@@ -1,0 +1,37 @@
+oksana@DESKTOP-523JC61 [2026-12-01 15:26:04]$ pgrep -a dhcpd
+11218 dhcpd -4 -q -cf conf/dhcpd.conf -lf /tmp/lA -pf /run/dA.pid eth0
+11220 dhcpd -4 -q -cf conf/dhcpd_rogue.conf -lf /tmp/lB -pf /run/dB.pid eth0
+oksana@DESKTOP-523JC61 [2026-12-01 15:26:04]$ ip netns exec cl dhclient -4 -v -pf /run/dhcl.pid -lf /tmp/dhcl.leases eth0
+Internet Systems Consortium DHCP Client 4.4.3-P1
+Copyright 2004-2022 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+
+Listening on LPF/eth0/02:00:00:00:0c:01
+Sending on   LPF/eth0/02:00:00:00:0c:01
+Sending on   Socket/fallback
+xid: warning: no netdev with useable HWADDR found for seed's uniqueness enforcement
+xid: rand init seed (0x6b71e60d) built using gethostid
+DHCPDISCOVER on eth0 to 255.255.255.255 port 67 interval 3 (xid=0x49be7762)
+DHCPOFFER of 192.168.1.50 from 192.168.1.1
+DHCPREQUEST for 192.168.1.50 on eth0 to 255.255.255.255 port 67 (xid=0x6277be49)
+DHCPACK of 192.168.1.50 from 192.168.1.1 (xid=0x49be7762)
+Setting LLMNR support level "yes" for "12", but the global support level is "no".
+Failed to set LLMNR configuration: Link 12 not known
+Failed to set MulticastDNS configuration: Link 12 not known
+Failed to set domain configuration: Link 12 not known
+Failed to set DNS configuration: Link 12 not known
+bound to 192.168.1.50 -- renewal in 279 seconds.
+oksana@DESKTOP-523JC61 [2026-12-01 15:26:05]$ ip netns exec cl ip -4 addr show eth0
+12: eth0@if11: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns sw
+    inet 192.168.1.50/24 brd 192.168.1.255 scope global dynamic eth0
+       valid_lft 600sec preferred_lft 600sec
+oksana@DESKTOP-523JC61 [2026-12-01 15:26:05]$ ip netns exec cl ip route
+default via 192.168.1.1 dev eth0 
+192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.50 
+oksana@DESKTOP-523JC61 [2026-12-01 15:26:05]$ ip netns exec cl ping -c 2 -W 1 10.0.0.1
+PING 10.0.0.1 (10.0.0.1) 56(84) bytes of data.
+
+--- 10.0.0.1 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1024ms
+

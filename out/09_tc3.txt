@@ -1,0 +1,54 @@
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:15]$ ip netns exec pc2 ip -4 addr show eth0
+3: eth0@if4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns pc1
+    inet 10.0.0.10/8 brd 10.255.255.255 scope global dynamic eth0
+       valid_lft 571sec preferred_lft 571sec
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:15]$ dhcl -r -v
+Killed old client process
+Internet Systems Consortium DHCP Client 4.4.3-P1
+Copyright 2004-2022 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+
+Listening on LPF/eth0/02:00:00:00:02:01
+Sending on   LPF/eth0/02:00:00:00:02:01
+Sending on   Socket/fallback
+xid: warning: no netdev with useable HWADDR found for seed's uniqueness enforcement
+xid: rand init seed (0x6b71e7dd) built using gethostid
+DHCPRELEASE of 10.0.0.10 on eth0 to 10.0.0.1 port 67 (xid=0x479389a9)
+Failed to revert interface configuration: Link 3 not known
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:16]$ ip netns exec pc2 ip -4 addr show eth0
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:16]$ grep -A8 'lease 10.0.0.10' /var/lib/dhcp/dhcpd.leases | tail -9
+--
+lease 10.0.0.10 {
+  starts 2 2026/12/01 15:24:46;
+  ends 2 2026/12/01 15:25:16;
+  tstp 2 2026/12/01 15:25:16;
+  cltt 2 2026/12/01 15:24:46;
+  binding state free;
+  hardware ethernet 02:00:00:00:02:01;
+}
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:16]$ dhcl -v
+Internet Systems Consortium DHCP Client 4.4.3-P1
+Copyright 2004-2022 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+
+Listening on LPF/eth0/02:00:00:00:02:01
+Sending on   LPF/eth0/02:00:00:00:02:01
+Sending on   Socket/fallback
+xid: warning: no netdev with useable HWADDR found for seed's uniqueness enforcement
+xid: rand init seed (0x6b71e7dc) built using gethostid
+DHCPDISCOVER on eth0 to 255.255.255.255 port 67 interval 3 (xid=0xce5b5319)
+DHCPOFFER of 10.0.0.10 from 10.0.0.1
+DHCPREQUEST for 10.0.0.10 on eth0 to 255.255.255.255 port 67 (xid=0x19535bce)
+DHCPACK of 10.0.0.10 from 10.0.0.1 (xid=0xce5b5319)
+Setting LLMNR support level "yes" for "3", but the global support level is "no".
+Failed to set LLMNR configuration: Link 3 not known
+Failed to set MulticastDNS configuration: Link 3 not known
+Failed to set domain configuration: Link 3 not known
+Failed to set DNS configuration: Link 3 not known
+bound to 10.0.0.10 -- renewal in 285 seconds.
+oksana@DESKTOP-523JC61 [2026-12-01 15:25:17]$ ip netns exec pc2 ip -4 addr show eth0
+3: eth0@if4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns pc1
+    inet 10.0.0.10/8 brd 10.255.255.255 scope global dynamic eth0
+       valid_lft 600sec preferred_lft 600sec

@@ -1,0 +1,13 @@
+oksana@DESKTOP-523JC61 [2026-12-01 15:24:40]$ whoami
+root
+oksana (через sudo)
+oksana@DESKTOP-523JC61 [2026-12-01 15:24:40]$ hostname
+DESKTOP-523JC61
+oksana@DESKTOP-523JC61 [2026-12-01 15:24:40]$ date
+Tue Dec  1 15:24:40 UTC 2026
+oksana@DESKTOP-523JC61 [2026-12-01 15:24:40]$ uname -a
+Linux DESKTOP-523JC61 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+oksana@DESKTOP-523JC61 [2026-12-01 15:24:40]$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+oksana@DESKTOP-523JC61 [2026-12-01 15:24:40]$ dhcpd --version
+isc-dhcpd-4.4.3-P1
